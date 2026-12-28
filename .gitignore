@@ -27,6 +27,7 @@ Thumbs.db
 # === 编辑器与工具 ===
 .vscode/
 .idea/
+.workbuddy/
 *.swp
 *.swo
 

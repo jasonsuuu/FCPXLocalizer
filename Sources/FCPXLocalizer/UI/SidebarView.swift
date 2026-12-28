@@ -7,16 +7,27 @@ struct SidebarView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 11) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(LinearGradient(
-                            colors: [Color(red: 0.12, green: 0.53, blue: 1), AppTheme.purple],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ))
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(Color.white)
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            .stroke(Color.black.opacity(0.06), lineWidth: 1))
+                        .shadow(color: .black.opacity(0.08), radius: 3, y: 1)
                         .frame(width: 38, height: 38)
-                    Image(systemName: "character.textbox")
-                        .font(.system(size: 19, weight: .semibold))
-                        .foregroundColor(.white)
+                    // 与 Dock 应用图标保持一致：白底圆角方块 + 黑线地球
+                    let globeSize: CGFloat = 22
+                    let ink = Color(red: 0.10, green: 0.10, blue: 0.10)
+                    Circle()
+                        .stroke(ink, lineWidth: 1.5)
+                        .frame(width: globeSize, height: globeSize)
+                    Ellipse()
+                        .stroke(ink, lineWidth: 1.35)
+                        .frame(width: 7.4, height: globeSize)
+                    Path { path in
+                        path.move(to: CGPoint(x: 0, y: globeSize / 2))
+                        path.addLine(to: CGPoint(x: globeSize, y: globeSize / 2))
+                    }
+                    .stroke(ink, style: StrokeStyle(lineWidth: 1.35, lineCap: .round))
+                    .frame(width: globeSize, height: globeSize)
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text("FCPX 汉化")

@@ -40,10 +40,17 @@ final class CoreTests: XCTestCase {
     func testTextRulesSkipIdentifiersAndSeparators() {
         XCTAssertTrue(TextRules.needsTranslation("Drop Zone 01"))
         XCTAssertTrue(TextRules.needsTranslation("模糊 Amount"))
+        XCTAssertTrue(TextRules.needsTranslation("标题 2nd 颜色"))
         XCTAssertFalse(TextRules.needsTranslation("━━━━━━"))
         XCTAssertFalse(TextRules.needsTranslation("0123"))
         XCTAssertFalse(TextRules.needsTranslation("6D6F5A5B-1234-1234-1234-123456789ABC"))
         XCTAssertFalse(TextRules.needsTranslation("HUD"))
+        // 中文文案里仅含 X/Y/Z 坐标轴字母时无需再翻译
+        XCTAssertFalse(TextRules.needsTranslation("左括号Y位置"))
+        XCTAssertFalse(TextRules.needsTranslation("右括号y位置"))
+        XCTAssertFalse(TextRules.needsTranslation("括号右Y位置"))
+        XCTAssertFalse(TextRules.needsTranslation("括号左X位置"))
+        XCTAssertFalse(TextRules.needsTranslation("中心Z位置"))
     }
 
     func testAIParserAcceptsFencedJSONAndNumericIDs() throws {

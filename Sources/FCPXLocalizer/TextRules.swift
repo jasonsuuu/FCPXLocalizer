@@ -40,20 +40,27 @@ enum TextRules {
         return true
     }
 
+    /// 只取连续的拉丁字母段，避免中文与 X/Y/Z 等坐标轴字母粘连时被算成一个待译词。
+    private static func latinWords(in text: String) -> [String] {
+        guard let regex = try? NSRegularExpression(pattern: "[A-Za-z]+") else { return [] }
+        let range = NSRange(text.startIndex..., in: text)
+        return regex.matches(in: text, range: range).compactMap { match in
+            guard let range = Range(match.range, in: text) else { return nil }
+            return String(text[range])
+        }
+    }
+
     static func needsTranslation(_ value: String) -> Bool {
         let text = normalized(value)
         guard !text.isEmpty, !isSeparator(text) else { return false }
         if text.range(of: #"^[0-9A-Fa-f-]{20,}$"#, options: .regularExpression) != nil { return false }
         if text.allSatisfy({ $0.isNumber || $0 == " " || $0 == "_" || $0 == "-" || $0 == "." }) { return false }
 
-        let words = text.split(whereSeparator: { !$0.isLetter }).map(String.init)
-        let latinWords = words.filter { word in
-            guard word.range(of: "[A-Za-z]", options: .regularExpression) != nil else { return false }
+        let latinWords = Self.latinWords(in: text).filter { word in
             if passthroughTokens.contains(word.lowercased()) { return false }
             if word == word.uppercased(), word.count <= 5 { return false }
             return word.count > 1
         }
-        if containsCJK(text) { return !latinWords.isEmpty }
         return !latinWords.isEmpty
     }
 
