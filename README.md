@@ -102,4 +102,7 @@ FCPXLocalizer/
 
 - 汉化会直接重命名本机模板目录并修改 `.motionTemplate` 等模板文件中的发布参数名称；操作前建议先关闭 Final Cut Pro / Motion，并确认已生成备份。
 - 使用第三方 AI 接口时，待翻译的插件名称与参数文本会发送到你配置的服务器，请按自身隐私要求选择服务商或本地 Ollama。
-- 本项目暂未附带 LICENSE 文件，如需二次分发请先与作者联系。
+
+## 许可证
+
+本项目采用 [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE) 开源协议。若以网络服务形式提供本软件的修改版本，需按协议向用户提供对应源代码。
