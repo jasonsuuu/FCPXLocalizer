@@ -1,0 +1,49 @@
+# === SwiftPM / Xcode 构建产物与依赖缓存 ===
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+*.pif
+*.sdkstatcache
+*.swiftdeps
+
+# === 打包 / 分发产物 ===
+build/
+dist/
+*.app/
+*.ipa
+*.dSYM/
+*.iconset/
+
+# === 系统文件 ===
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# === 编辑器与工具 ===
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# === 密钥与本地配置（切勿提交） ===
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.cert
+config.local.json
+*.local.json
+settings.json
+.github-push.json
+
+# === 日志与临时文件 ===
+*.log
+*.tmp
+~$*
