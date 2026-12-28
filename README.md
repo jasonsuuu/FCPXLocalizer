@@ -28,7 +28,7 @@
 
 ### 方式一：下载 Release（推荐）
 
-前往 [Releases](../../releases/latest) 下载 `FCPX汉化-*-macOS-universal.zip`，解压后把 `FCPX 汉化.app` 拖到「应用程序」即可。支持 Apple Silicon 与 Intel 的 Universal 二进制，最低 macOS 12。
+前往 [Releases](../../releases/latest) 下载 `FCPXLocalizer-*-macOS-universal.zip`，解压后把 `FCPX 汉化.app` 拖到「应用程序」即可。支持 Apple Silicon 与 Intel 的 Universal 二进制，最低 macOS 12。
 
 应用使用 ad-hoc 签名，首次打开若被 Gatekeeper 拦截，可右键点击应用 →「打开」，或在终端执行：
 
